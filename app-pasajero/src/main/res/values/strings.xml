@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PIP Transport - Pasajero</string>
+    
+    <!-- Home Screen -->
+    <string name="home_title">Inicio</string>
+    <string name="my_tickets">Mis Boletos</string>
+    <string name="active_tickets">Boletos Activos</string>
+    <string name="no_active_tickets">No tienes boletos activos</string>
+    <string name="buy_ticket">Comprar Boleto</string>
+    
+    <!-- Purchase Screen -->
+    <string name="purchase_title">Comprar Boleto</string>
+    <string name="select_route">Seleccionar Ruta</string>
+    <string name="select_origin">Parada de Origen</string>
+    <string name="select_destination">Parada de Destino</string>
+    <string name="payment_method">Método de Pago</string>
+    <string name="total_amount">Total a Pagar</string>
+    <string name="confirm_purchase">Confirmar Compra</string>
+    
+    <!-- Ticket Screen -->
+    <string name="ticket_title">Mi Boleto</string>
+    <string name="qr_code">Código QR</string>
+    <string name="nfc_ready">NFC Listo</string>
+    <string name="offline_code">Código Offline</string>
+    <string name="ticket_valid">Boleto Válido</string>
+    <string name="ticket_expired">Boleto Expirado</string>
+    
+    <!-- Map Screen -->
+    <string name="map_title">Mapa de Rutas</string>
+    <string name="search_routes">Buscar Rutas</string>
+    <string name="nearby_stops">Paradas Cercanas</string>
+    
+    <!-- Profile Screen -->
+    <string name="profile_title">Mi Perfil</string>
+    <string name="personal_info">Información Personal</string>
+    <string name="payment_methods">Métodos de Pago</string>
+    <string name="settings">Configuración</string>
+    <string name="logout">Cerrar Sesión</string>
+    
+    <!-- History Screen -->
+    <string name="history_title">Historial</string>
+    <string name="recent_trips">Viajes Recientes</string>
+    <string name="total_trips">Total de Viajes</string>
+    
+    <!-- Common -->
+    <string name="back">Volver</string>
+    <string name="cancel">Cancelar</string>
+    <string name="accept">Aceptar</string>
+    <string name="error">Error</string>
+    <string name="loading">Cargando…</string>
+    <string name="retry">Reintentar</string>
+    
+    <!-- NFC Service -->
+    <string name="nfc_service_description">Servicio de Boletos PIP Transport</string>
+    <string name="nfc_aid_group_description">Aplicación de Boletos PIP Transport</string>
+</resources>

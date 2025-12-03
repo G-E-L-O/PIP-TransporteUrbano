@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 🇵🇪 Colores de Perú - Marca Perú -->
+    <!-- Color de fondo para icono adaptativo: Rojo de la bandera peruana -->
+    <color name="ic_launcher_background">#DC143C</color>
+    
+    <!-- Colores del tema: Rojo y Blanco de Perú -->
+    <color name="primary">#DC143C</color> <!-- Rojo de la bandera -->
+    <color name="primary_dark">#B01026</color> <!-- Rojo oscuro -->
+    <color name="accent">#D4AF37</color> <!-- Dorado peruano -->
+    
+    <!-- Colores adicionales de Perú -->
+    <color name="peru_red">#DC143C</color>
+    <color name="peru_red_official">#C8102E</color>
+    <color name="peru_white">#FFFFFF</color>
+    <color name="peru_gold">#D4AF37</color>
+</resources>
+

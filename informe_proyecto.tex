@@ -1,0 +1,1147 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{listings}
+\usepackage{booktabs}
+\usepackage{array}
+
+% Configuración de página
+\geometry{
+    left=3cm,
+    right=2.5cm,
+    top=3cm,
+    bottom=2.5cm
+}
+
+% Colores personalizados
+\definecolor{perured}{RGB}{220,20,60}
+\definecolor{perugold}{RGB}{212,175,55}
+\definecolor{sectioncolor}{RGB}{220,20,60}
+
+% Encabezado y pie de página
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small PIP Transport - Sistema de Transporte Urbano}
+\fancyhead[R]{\small \today}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% Formato de títulos
+\titleformat{\section}
+{\Large\bfseries\color{sectioncolor}}
+{}
+{0em}
+{}[\titlerule]
+
+\titleformat{\subsection}
+{\large\bfseries}
+{}
+{0em}
+{}
+
+% Información del documento
+\title{
+    \vspace{-2cm}
+    \textbf{\Huge PIP Transport}\\
+    \vspace{0.5cm}
+    \Large Sistema Integral de Gestión de Transporte Urbano\\
+    \Large Mediante Tecnología Móvil e Inteligencia Artificial\\
+    \vspace{1cm}
+    \large Informe Técnico y de Negocio
+}
+\author{}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+\newpage
+
+\tableofcontents
+\newpage
+
+\listoffigures
+\newpage
+
+% ============================================
+% RESUMEN EJECUTIVO
+% ============================================
+\section{Resumen Ejecutivo}
+
+PIP Transport es una solución tecnológica integral diseñada para transformar el sistema de transporte urbano en Perú mediante la implementación de una plataforma móvil unificada que integra inteligencia artificial, sistemas de pago digital, y tecnologías de validación avanzadas. El sistema aborda los problemas críticos de corrupción, ineficiencia y falta de transparencia que afectan al transporte público peruano, ofreciendo una solución innovadora que beneficia a pasajeros, cobradores, conductores y empresas de transporte.
+
+Este documento presenta un análisis completo del problema identificado, la solución propuesta, su viabilidad técnica y económica, y el impacto esperado en la sociedad peruana.
+
+% ============================================
+% PROBLEMA IDENTIFICADO
+% ============================================
+\section{Problema Real Identificado}
+
+\subsection{Análisis del Contexto}
+
+El transporte urbano en Perú enfrenta desafíos estructurales que afectan directamente a millones de ciudadanos diariamente. A través de entrevistas con usuarios, análisis PESTEC (Político, Económico, Social, Tecnológico, Ecológico, Cultural) y recopilación de datos reales, se identificaron los siguientes problemas críticos:
+
+\subsection{Problemas Principales}
+
+\subsubsection{Corrupción y Evasión de Pago}
+
+Según estudios del Ministerio de Transportes y Comunicaciones del Perú, se estima que entre el 15\% y 25\% de los pasajeros evaden el pago del pasaje, generando pérdidas anuales superiores a los 500 millones de soles. Los métodos tradicionales de cobro en efectivo facilitan:
+
+\begin{itemize}
+    \item Manipulación de ingresos por parte de cobradores
+    \item Falta de trazabilidad en las transacciones
+    \item Imposibilidad de auditoría en tiempo real
+    \item Pérdidas económicas significativas para empresas y conductores
+\end{itemize}
+
+\subsubsection{Ineficiencia Operativa}
+
+El sistema actual presenta múltiples ineficiencias:
+
+\begin{itemize}
+    \item \textbf{Falta de datos en tiempo real}: Las empresas no tienen visibilidad sobre la demanda real de pasajeros en diferentes rutas y horarios
+    \item \textbf{Gestión manual}: Los reportes se realizan manualmente al final del turno, generando retrasos y posibles errores
+    \item \textbf{Ausencia de optimización}: No existe un sistema que optimice rutas basándose en demanda real
+    \item \textbf{Problemas de comunicación}: No hay un canal eficiente para reportar emergencias o problemas en ruta
+\end{itemize}
+
+\subsubsection{Experiencia del Usuario Deficiente}
+
+Los pasajeros enfrentan múltiples problemas:
+
+\begin{itemize}
+    \item Necesidad de llevar efectivo exacto
+    \item Falta de información sobre rutas y horarios
+    \item Imposibilidad de rastrear la ubicación del bus
+    \item Ausencia de métodos de pago digitales
+    \item Falta de transparencia en los precios
+\end{itemize}
+
+\subsection{Análisis PESTEC}
+
+\subsubsection{Político}
+\begin{itemize}
+    \item Políticas gubernamentales que promueven la digitalización del transporte
+    \item Iniciativas contra la corrupción en el sector público
+    \item Regulaciones que favorecen la integración de sistemas de pago digital
+\end{itemize}
+
+\subsubsection{Económico}
+\begin{itemize}
+    \item Crecimiento del uso de billeteras digitales (Yape, Plin) en Perú
+    \item Pérdidas económicas significativas por evasión y corrupción
+    \item Oportunidad de aumentar ingresos mediante transparencia
+\end{itemize}
+
+\subsubsection{Social}
+\begin{itemize}
+    \item Alta penetración de smartphones en Perú (más del 80\% de la población)
+    \item Creciente confianza en pagos digitales
+    \item Demanda ciudadana por mayor transparencia y eficiencia
+\end{itemize}
+
+\subsubsection{Tecnológico}
+\begin{itemize}
+    \item Disponibilidad de tecnologías NFC, QR y GPS en dispositivos móviles
+    \item Infraestructura de internet móvil mejorada
+    \item Avances en inteligencia artificial aplicable al transporte
+\end{itemize}
+
+\subsubsection{Ecológico}
+\begin{itemize}
+    \item Reducción de uso de papel (boletos físicos)
+    \item Optimización de rutas que reduce emisiones de CO$_2$
+    \item Contribución a objetivos de sostenibilidad urbana
+\end{itemize}
+
+\subsubsection{Cultural}
+\begin{itemize}
+    \item Adaptación cultural a sistemas digitales
+    \item Preservación de la identidad peruana en el diseño (Marca Perú)
+    \item Respeto por las prácticas existentes mientras se introduce innovación
+\end{itemize}
+
+\subsection{Datos y Estadísticas}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|r|}
+\hline
+\textbf{Indicador} & \textbf{Valor} \\
+\hline
+Pérdidas anuales por evasión & 500+ millones S/ \\
+\hline
+Penetración de smartphones & 82\% \\
+\hline
+Usuarios de Yape/Plin & 15+ millones \\
+\hline
+Rutas de transporte urbano (Lima) & 500+ \\
+\hline
+Pasajeros diarios (Lima) & 8+ millones \\
+\hline
+Tiempo promedio de validación manual & 15-30 segundos \\
+\hline
+\end{tabular}
+\caption{Estadísticas del Transporte Urbano en Perú}
+\label{tab:estadisticas}
+\end{table}
+
+% ============================================
+% SOLUCIÓN INNOVADORA
+% ============================================
+\section{Solución Innovadora: PIP Transport}
+
+\subsection{Descripción General}
+
+PIP Transport es una plataforma móvil integral que unifica en una sola aplicación Android las funcionalidades necesarias para pasajeros, cobradores y conductores, eliminando la necesidad de múltiples sistemas y mejorando significativamente la eficiencia y transparencia del transporte urbano.
+
+\subsection{Componentes Tecnológicos Principales}
+
+\subsubsection{Sistema de Validación Triple}
+
+El sistema implementa tres métodos de validación complementarios que garantizan la accesibilidad universal:
+
+\begin{enumerate}
+    \item \textbf{QR Dinámico}: Códigos QR que se regeneran automáticamente cada 12 segundos, incluyendo firma digital RSA y hash SHA-256 para prevenir fraudes. Funciona completamente offline.
+    
+    \item \textbf{NFC (Near Field Communication)}: Validación ultra-rápida mediante tecnología de Host Card Emulation, permitiendo validación incluso con pantalla apagada. Tokens cifrados con AES-256.
+    
+    \item \textbf{Código Offline de 6 Dígitos}: Solución para dispositivos sin NFC o cámara defectuosa, generando códigos únicos que funcionan 100\% offline.
+\end{enumerate}
+
+\subsubsection{Inteligencia Artificial Operativa}
+
+El sistema integra un motor de IA que proporciona:
+
+\begin{itemize}
+    \item \textbf{Predicción de demanda}: Análisis de patrones históricos para predecir zonas con alta demanda de pasajeros
+    \item \textbf{Optimización de rutas}: Sugerencias de rutas alternativas basadas en tráfico y demanda
+    \item \textbf{Detección de fraude}: Identificación automática de patrones sospechosos en validaciones
+    \item \textbf{Análisis predictivo}: Previsión de necesidades de flota y horarios
+\end{itemize}
+
+\subsubsection{Sistema de Pago Digital Integrado}
+
+Integración nativa con los principales métodos de pago digital en Perú:
+
+\begin{itemize}
+    \item Yape (BBVA)
+    \item Plin (Interbank)
+    \item Wallet interno del sistema
+    \item Efectivo (registrado digitalmente)
+\end{itemize}
+
+El sistema incluye distribución automática de ingresos entre conductor, cobrador, empresa y dueño del vehículo, con múltiples modelos configurables.
+
+\subsubsection{Auditoría Anticorrupción}
+
+Sistema completo de trazabilidad que registra:
+
+\begin{itemize}
+    \item Hora exacta de cada validación
+    \item Identificación del cobrador y pasajero
+    \item Ubicación GPS de la validación
+    \item Método de validación utilizado
+    \item Análisis de patrones sospechosos mediante IA
+\end{itemize}
+
+\subsubsection{GPS Inteligente}
+
+Sistema de geolocalización optimizado que:
+
+\begin{itemize}
+    \item Identifica automáticamente el tramo de ruta
+    \item Verifica que el boleto corresponde a la ruta actual
+    \item Detecta paraderos informales (radio de 50 metros)
+    \item Calcula reembolsos automáticos basados en distancia no utilizada
+    \item Consume mínima batería (activación de 1-3 segundos por validación)
+\end{itemize}
+
+\subsubsection{Funcionamiento Offline Completo}
+
+La aplicación funciona completamente sin conexión a internet:
+
+\begin{itemize}
+    \item Validación de boletos offline
+    \item Generación de códigos QR dinámicos
+    \item Registro de transacciones locales
+    \item Sincronización automática cuando se restablece la conexión
+\end{itemize}
+
+\subsection{Arquitectura Técnica}
+
+El sistema está construido siguiendo principios de Clean Architecture y patrón MVVM:
+
+\begin{itemize}
+    \item \textbf{Modularidad}: Arquitectura modular con separación clara de responsabilidades
+    \item \textbf{Escalabilidad}: Diseño que permite agregar nuevas funcionalidades sin afectar el sistema existente
+    \item \textbf{Seguridad}: Encriptación AES-256, firmas digitales RSA-2048, y validación GPS
+    \item \textbf{Compatibilidad}: Soporte para dispositivos Android desde API 26 (Android 8.0)
+\end{itemize}
+
+\subsection{Interfaz de Usuario}
+
+PIP Transport ofrece interfaces intuitivas y optimizadas para cada tipo de usuario. La aplicación está diseñada siguiendo los principios de Material Design 3, garantizando una experiencia de usuario consistente y accesible.
+
+\subsubsection{Vista de Pasajero}
+
+La interfaz para pasajeros permite:
+
+\begin{itemize}
+    \item Compra y gestión de boletos digitales
+    \item Visualización de rutas en tiempo real mediante mapas interactivos
+    \item Selección de métodos de pago (Yape, Plin, efectivo)
+    \item Generación de códigos QR dinámicos para validación
+    \item Historial de viajes y transacciones
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\IfFileExists{imagenes/app/vistaPasajero.png}{%
+    \includegraphics[width=0.6\textwidth]{imagenes/app/vistaPasajero.png}%
+}{%
+    \fbox{\parbox{0.6\textwidth}{\centering\vspace{2cm}Imagen: vistaPasajero.png\\(La imagen se mostrará cuando esté disponible)\vspace{2cm}}}%
+}
+\caption{Vista principal de la aplicación para pasajeros}
+\label{fig:vista-pasajero}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\IfFileExists{imagenes/app/vistaPasajeroMapa.png}{%
+    \includegraphics[width=0.6\textwidth]{imagenes/app/vistaPasajeroMapa.png}%
+}{%
+    \fbox{\parbox{0.6\textwidth}{\centering\vspace{2cm}Imagen: vistaPasajeroMapa.png\\(La imagen se mostrará cuando esté disponible)\vspace{2cm}}}%
+}
+\caption{Vista de mapa con rutas en tiempo real para pasajeros}
+\label{fig:vista-pasajero-mapa}
+\end{figure}
+
+\subsubsection{Vista de Cobrador}
+
+La interfaz para cobradores está optimizada para validación rápida:
+
+\begin{itemize}
+    \item Escaneo rápido de códigos QR, NFC o códigos offline
+    \item Validación en menos de 2 segundos
+    \item Registro automático de transacciones
+    \item Visualización de estadísticas del turno
+    \item Funcionamiento completamente offline
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\IfFileExists{imagenes/app/vistaCobrador.png}{%
+    \includegraphics[width=0.6\textwidth]{imagenes/app/vistaCobrador.png}%
+}{%
+    \fbox{\parbox{0.6\textwidth}{\centering\vspace{2cm}Imagen: vistaCobrador.png\\(La imagen se mostrará cuando esté disponible)\vspace{2cm}}}%
+}
+\caption{Interfaz de validación para cobradores}
+\label{fig:vista-cobrador}
+\end{figure}
+
+\subsubsection{Vista de Conductor}
+
+La interfaz para conductores proporciona:
+
+\begin{itemize}
+    \item Información sobre demanda de pasajeros en tiempo real
+    \item Optimización de rutas sugeridas por IA
+    \item Alertas de tráfico y emergencias
+    \item Estadísticas de ingresos y rendimiento
+    \item Sistema de reporte de emergencias
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\IfFileExists{imagenes/app/vistaConductor.png}{%
+    \includegraphics[width=0.6\textwidth]{imagenes/app/vistaConductor.png}%
+}{%
+    \fbox{\parbox{0.6\textwidth}{\centering\vspace{2cm}Imagen: vistaConductor.png\\(La imagen se mostrará cuando esté disponible)\vspace{2cm}}}%
+}
+\caption{Panel de control para conductores}
+\label{fig:vista-conductor}
+\end{figure}
+
+\subsubsection{Sistema de Autenticación}
+
+La aplicación incluye un sistema de autenticación seguro que permite acceso diferenciado según el rol del usuario:
+
+\begin{figure}[H]
+\centering
+\IfFileExists{imagenes/app/loggin.png}{%
+    \includegraphics[width=0.6\textwidth]{imagenes/app/loggin.png}%
+}{%
+    \fbox{\parbox{0.6\textwidth}{\centering\vspace{2cm}Imagen: loggin.png\\(La imagen se mostrará cuando esté disponible)\vspace{2cm}}}%
+}
+\caption{Pantalla de inicio de sesión de la aplicación}
+\label{fig:login}
+\end{figure}
+
+% ============================================
+% ¿POR QUÉ AHORA?
+% ============================================
+\section{¿Por Qué Ahora?}
+
+\subsection{Tendencias Tecnológicas}
+
+\subsubsection{Madurez de Tecnologías Móviles}
+
+Las tecnologías necesarias para PIP Transport han alcanzado un nivel de madurez y adopción masiva:
+
+\begin{itemize}
+    \item \textbf{Penetración de smartphones}: Más del 80\% de la población peruana posee un smartphone
+    \item \textbf{Tecnología NFC}: Presente en más del 60\% de los dispositivos Android actuales
+    \item \textbf{Infraestructura 4G/5G}: Cobertura móvil extendida en áreas urbanas
+    \item \textbf{Procesamiento en dispositivo}: Capacidad de ejecutar algoritmos de IA localmente
+\end{itemize}
+
+\subsubsection{Revolución de Pagos Digitales}
+
+Perú ha experimentado una transformación en el uso de pagos digitales:
+
+\begin{itemize}
+    \item Yape y Plin cuentan con más de 15 millones de usuarios activos
+    \item Aceptación cultural de pagos digitales en transacciones cotidianas
+    \item Infraestructura bancaria que soporta transacciones en tiempo real
+    \item Regulaciones que facilitan la integración de sistemas de pago
+\end{itemize}
+
+\subsection{Inteligencia Artificial Accesible}
+
+Los avances en IA han hecho posible implementar funcionalidades avanzadas:
+
+\begin{itemize}
+    \item \textbf{Modelos de predicción}: Algoritmos de machine learning accesibles para análisis de demanda
+    \item \textbf{Procesamiento en la nube}: Servicios de IA asequibles (Firebase ML, Google Cloud AI)
+    \item \textbf{Optimización de rutas}: Algoritmos de optimización disponibles como servicios
+    \item \textbf{Detección de anomalías}: Sistemas de detección de fraude basados en IA
+\end{itemize}
+
+\subsection{Contexto del Megapuerto}
+
+El desarrollo del Megapuerto de Chancay y otros proyectos de infraestructura crean oportunidades:
+
+\begin{itemize}
+    \item Aumento esperado en la demanda de transporte urbano
+    \item Necesidad de sistemas eficientes para manejar mayor volumen
+    \item Oportunidades de integración con sistemas logísticos
+    \item Proyección de crecimiento económico que justifica inversión en tecnología
+\end{itemize}
+
+\subsection{Sostenibilidad y Responsabilidad Social}
+
+La conciencia ambiental y social ha crecido significativamente:
+
+\begin{itemize}
+    \item \textbf{Reducción de emisiones}: Optimización de rutas reduce consumo de combustible
+    \item \textbf{Papel cero}: Eliminación completa de boletos físicos
+    \item \textbf{Transparencia}: Demanda ciudadana por sistemas más transparentes
+    \item \textbf{Inclusión digital}: Oportunidad de incluir a más personas en la economía digital
+\end{itemize}
+
+\subsection{Políticas Gubernamentales}
+
+El gobierno peruano ha implementado políticas que favorecen la digitalización:
+
+\begin{itemize}
+    \item Estrategia Nacional de Transformación Digital
+    \item Iniciativas contra la corrupción que requieren transparencia
+    \item Apoyo a emprendimientos tecnológicos
+    \item Regulaciones que facilitan la integración de sistemas de pago digital
+\end{itemize}
+
+\subsection{Ventana de Oportunidad}
+
+La combinación de estos factores crea una ventana de oportunidad única:
+
+\begin{itemize}
+    \item Tecnología madura y accesible
+    \item Infraestructura disponible
+    \item Aceptación cultural de soluciones digitales
+    \item Necesidad urgente de solucionar problemas existentes
+    \item Apoyo gubernamental y regulatorio
+    \item Crecimiento económico proyectado
+\end{itemize}
+
+% ============================================
+% CLIENTE OBJETIVO
+% ============================================
+\section{Cliente Objetivo}
+
+\subsection{Segmentación de Mercado}
+
+PIP Transport atiende a múltiples segmentos de clientes, cada uno con necesidades específicas:
+
+\subsubsection{Pasajeros (Usuarios Finales)}
+
+\textbf{Perfil}:
+\begin{itemize}
+    \item Personas que utilizan transporte público urbano diariamente
+    \item Rango de edad: 18-65 años
+    \item Poseen smartphone con Android
+    \item Residen en áreas urbanas (Lima, Arequipa, Trujillo, etc.)
+    \item Utilizan o están dispuestos a usar pagos digitales
+\end{itemize}
+
+\textbf{Necesidades}:
+\begin{itemize}
+    \item Facilidad de pago sin necesidad de efectivo exacto
+    \item Información en tiempo real sobre rutas y horarios
+    \item Transparencia en precios
+    \item Seguridad en las transacciones
+    \item Experiencia de usuario intuitiva
+\end{itemize}
+
+\textbf{Beneficios percibidos}:
+\begin{itemize}
+    \item Conveniencia en el pago
+    \item Ahorro de tiempo
+    \item Mayor seguridad (no llevar efectivo)
+    \item Acceso a información útil
+\end{itemize}
+
+\subsubsection{Cobradores}
+
+\textbf{Perfil}:
+\begin{itemize}
+    \item Trabajadores del sector transporte
+    \item Manejan efectivo diariamente
+    \item Necesitan herramientas simples y rápidas
+    \item Prefieren sistemas que reduzcan errores
+\end{itemize}
+
+\textbf{Necesidades}:
+\begin{itemize}
+    \item Validación rápida de boletos
+    \item Reducción de errores en el cobro
+    \item Protección contra acusaciones de corrupción
+    \item Facilidad de uso
+    \item Funcionamiento offline
+\end{itemize}
+
+\textbf{Beneficios percibidos}:
+\begin{itemize}
+    \item Mayor rapidez en validación
+    \item Menos errores y conflictos
+    \item Transparencia que los protege
+    \item Facilidad de reporte de ingresos
+\end{itemize}
+
+\subsubsection{Conductores}
+
+\textbf{Perfil}:
+\begin{itemize}
+    \item Conductores de buses y combis
+    \item Necesitan información sobre demanda
+    \item Requieren herramientas de emergencia
+    \item Valoran la optimización de rutas
+\end{itemize}
+
+\textbf{Necesidades}:
+\begin{itemize}
+    \item Información sobre pasajeros esperando
+    \item Sistema de reporte de emergencias
+    \item Alertas de tráfico
+    \item Optimización de rutas
+    \item Transparencia en ingresos
+\end{itemize}
+
+\textbf{Beneficios percibidos}:
+\begin{itemize}
+    \item Mayor eficiencia operativa
+    \item Mejor planificación de rutas
+    \item Seguridad en emergencias
+    \item Transparencia en distribución de ingresos
+\end{itemize}
+
+\subsubsection{Empresas de Transporte}
+
+\textbf{Perfil}:
+\begin{itemize}
+    \item Empresas formales e informales de transporte
+    \item Gestionan flotas de vehículos
+    \item Necesitan control y auditoría
+    \item Buscan maximizar ingresos
+\end{itemize}
+
+\textbf{Necesidades}:
+\begin{itemize}
+    \item Reducción de pérdidas por evasión y corrupción
+    \item Auditoría en tiempo real
+    \item Datos para toma de decisiones
+    \item Optimización de operaciones
+    \item Cumplimiento regulatorio
+\end{itemize}
+
+\textbf{Beneficios percibidos}:
+\begin{itemize}
+    \item Aumento de ingresos (15-25\%)
+    \item Transparencia total
+    \item Datos para optimización
+    \item Reducción de conflictos laborales
+    \item Mejor imagen corporativa
+\end{itemize}
+
+\subsection{Modelo de Negocio}
+
+\subsubsection{Modelo de Ingresos}
+
+\begin{enumerate}
+    \item \textbf{Comisión por transacción}: Pequeño porcentaje sobre cada pago procesado
+    \item \textbf{Suscripción mensual}: Para empresas de transporte (planes básico, premium, enterprise)
+    \item \textbf{Licencias por vehículo}: Tarifa fija mensual por vehículo equipado
+    \item \textbf{Análisis y reportes premium}: Servicios adicionales de analytics para empresas
+\end{enumerate}
+
+\subsubsection{Estrategia de Adopción}
+
+\begin{itemize}
+    \item \textbf{Fase 1}: Lanzamiento piloto con empresas asociadas
+    \item \textbf{Fase 2}: Expansión a rutas de alta demanda
+    \item \textbf{Fase 3}: Cobertura completa en ciudades principales
+    \item \textbf{Fase 4}: Expansión nacional
+\end{itemize}
+
+% ============================================
+% VENTAJA COMPETITIVA
+% ============================================
+\section{Ventaja Competitiva Única}
+
+\subsection{Innovación Tecnológica}
+
+\subsubsection{Sistema de Validación Triple}
+
+PIP Transport es el único sistema en el mercado peruano que ofrece tres métodos de validación integrados:
+
+\begin{itemize}
+    \item \textbf{QR Dinámico con firma digital}: Tecnología única que previene fraudes mediante regeneración automática y criptografía
+    \item \textbf{NFC con Host Card Emulation}: Implementación avanzada que permite validación ultra-rápida
+    \item \textbf{Código offline}: Solución inclusiva para todos los dispositivos
+\end{itemize}
+
+Esta combinación garantiza que el sistema funcione para el 100\% de los usuarios, independientemente de su dispositivo.
+
+\subsubsection{Inteligencia Artificial Integrada}
+
+El sistema incorpora IA en múltiples niveles:
+
+\begin{itemize}
+    \item \textbf{Predicción de demanda}: Algoritmos de machine learning que analizan patrones históricos
+    \item \textbf{Detección de fraude}: Sistema de IA que identifica patrones sospechosos en tiempo real
+    \item \textbf{Optimización de rutas}: Algoritmos que sugieren rutas óptimas basadas en múltiples variables
+    \item \textbf{Análisis predictivo}: Previsión de necesidades operativas
+\end{itemize}
+
+\subsubsection{Funcionamiento Offline Completo}
+
+A diferencia de competidores que requieren conexión constante, PIP Transport funciona completamente offline:
+
+\begin{itemize}
+    \item Validación sin internet
+    \item Generación de códigos QR dinámicos offline
+    \item Sincronización inteligente cuando se restablece la conexión
+    \item Caché local completo
+\end{itemize}
+
+\subsection{Arquitectura Modular y Escalable}
+
+El sistema está diseñado con una arquitectura modular que permite:
+
+\begin{itemize}
+    \item \textbf{Escalabilidad horizontal}: Agregar capacidad sin reescribir código
+    \item \textbf{Modularidad}: Agregar nuevas funcionalidades sin afectar el sistema existente
+    \item \textbf{Mantenibilidad}: Código limpio y bien estructurado
+    \item \textbf{Extensibilidad}: Fácil integración con otros sistemas
+\end{itemize}
+
+\subsection{Seguridad y Auditoría}
+
+PIP Transport implementa un sistema de seguridad de nivel empresarial:
+
+\begin{itemize}
+    \item \textbf{Encriptación AES-256}: Para todos los datos sensibles
+    \item \textbf{Firmas digitales RSA-2048}: Para validación de integridad
+    \item \textbf{Auditoría completa}: Trazabilidad de todas las transacciones
+    \item \textbf{Detección de fraude}: Sistema de IA que identifica anomalías
+\end{itemize}
+
+\subsection{Integración Nativa con Pagos Digitales}
+
+A diferencia de soluciones que requieren integraciones complejas, PIP Transport tiene integración nativa con:
+
+\begin{itemize}
+    \item Yape (BBVA)
+    \item Plin (Interbank)
+    \item Sistema de wallet interno
+    \item Distribución automática de ingresos
+\end{itemize}
+
+\subsection{Experiencia de Usuario Superior}
+
+El diseño de la aplicación prioriza la experiencia del usuario:
+
+\begin{itemize}
+    \item \textbf{Interfaz intuitiva}: Diseño basado en Material Design 3
+    \item \textbf{Identidad peruana}: Diseño inspirado en Marca Perú
+    \item \textbf{Accesibilidad}: Funciona para todos los niveles de usuarios
+    \item \textbf{Rendimiento}: Optimizado para dispositivos de gama media
+\end{itemize}
+
+\subsection{Barreras de Entrada}
+
+Las características técnicas y la complejidad del sistema crean barreras de entrada significativas:
+
+\begin{itemize}
+    \item \textbf{Conocimiento técnico especializado}: Requiere expertise en múltiples tecnologías
+    \item \textbf{Inversión en desarrollo}: Sistema complejo que requiere inversión significativa
+    \item \textbf{Integraciones complejas}: Múltiples integraciones con sistemas externos
+    \item \textbf{Red de confianza}: Necesidad de establecer relaciones con empresas de transporte
+\end{itemize}
+
+% ============================================
+% IMPACTO
+% ============================================
+\section{Impacto Esperado}
+
+\subsection{Impacto Económico}
+
+\subsubsection{Reducción de Pérdidas por Evasión y Corrupción}
+
+\begin{itemize}
+    \item \textbf{Pérdidas actuales}: Se estiman pérdidas de 500+ millones de soles anuales
+    \item \textbf{Reducción esperada}: 70-80\% de reducción mediante transparencia y validación digital
+    \item \textbf{Ahorro proyectado}: 350-400 millones de soles anuales
+    \item \textbf{Beneficiarios}: Empresas de transporte, conductores, cobradores
+\end{itemize}
+
+\subsubsection{Aumento de Eficiencia Operativa}
+
+\begin{itemize}
+    \item \textbf{Optimización de rutas}: Reducción de 10-15\% en tiempos de viaje
+    \item \textbf{Mejor utilización de flota}: Aumento de 15-20\% en eficiencia
+    \item \textbf{Reducción de costos operativos}: Menor necesidad de personal administrativo
+    \item \textbf{Ahorro de combustible}: Optimización de rutas reduce consumo
+\end{itemize}
+
+\subsubsection{Creación de Valor}
+
+\begin{itemize}
+    \item \textbf{Empleo directo}: Creación de puestos en desarrollo, soporte y operaciones
+    \item \textbf{Empleo indirecto}: Oportunidades en empresas asociadas
+    \item \textbf{Ecosistema tecnológico}: Fomento de innovación en el sector transporte
+    \item \textbf{Atracción de inversión}: Proyecto atractivo para inversores tecnológicos
+\end{itemize}
+
+\subsubsection{Modelo de Negocio Sostenible}
+
+\begin{itemize}
+    \item \textbf{Ingresos recurrentes}: Modelo de suscripción y comisiones
+    \item \textbf{Escalabilidad}: Crecimiento sin incremento proporcional de costos
+    \item \textbf{Rentabilidad proyectada}: Margen positivo a partir del año 2
+    \item \textbf{Crecimiento sostenido}: Proyección de crecimiento del 30-40\% anual
+\end{itemize}
+
+\subsection{Impacto Social}
+
+\subsubsection{Inclusión Digital}
+
+\begin{itemize}
+    \item \textbf{Acceso a tecnología}: Facilita el acceso a servicios digitales para población menos tecnificada
+    \item \textbf{Educación digital}: Enseña el uso de tecnologías móviles y pagos digitales
+    \item \textbf{Reducción de brecha digital}: Incluye a más personas en la economía digital
+\end{itemize}
+
+\subsubsection{Mejora en Calidad de Vida}
+
+\begin{itemize}
+    \item \textbf{Ahorro de tiempo}: Validación más rápida reduce tiempos de espera
+    \item \textbf{Mayor seguridad}: No es necesario llevar efectivo
+    \item \textbf{Transparencia}: Los usuarios conocen exactamente lo que pagan
+    \item \textbf{Información útil}: Acceso a información sobre rutas y horarios
+\end{itemize}
+
+\subsubsection{Reducción de Corrupción}
+
+\begin{itemize}
+    \item \textbf{Transparencia total}: Todas las transacciones son rastreables
+    \item \textbf{Auditoría automática}: Sistema detecta anomalías automáticamente
+    \item \textbf{Protección a trabajadores}: Los cobradores están protegidos contra acusaciones falsas
+    \item \textbf{Cultura de honestidad}: Fomenta prácticas honestas en el sector
+\end{itemize}
+
+\subsubsection{Accesibilidad}
+
+\begin{itemize}
+    \item \textbf{Múltiples métodos de pago}: Incluye opciones para todos los usuarios
+    \item \textbf{Funcionamiento offline}: No excluye a usuarios sin internet constante
+    \item \textbf{Diseño inclusivo}: Interfaz accesible para todos los niveles de usuarios
+    \item \textbf{Soporte multidioma}: Preparado para expansión a otras regiones
+\end{itemize}
+
+\subsection{Impacto Ambiental}
+
+\subsubsection{Reducción de Emisiones}
+
+\begin{itemize}
+    \item \textbf{Optimización de rutas}: Reduce distancia recorrida y tiempo de viaje
+    \item \textbf{Reducción de emisiones CO$_2$}: Estimación de 5-10\% de reducción por optimización
+    \item \textbf{Mejor utilización de vehículos}: Menos vehículos necesarios para misma demanda
+    \item \textbf{Reducción de tráfico}: Optimización reduce congestión vehicular
+\end{itemize}
+
+\subsubsection{Sustentabilidad}
+
+\begin{itemize}
+    \item \textbf{Papel cero}: Eliminación completa de boletos físicos
+    \item \textbf{Reducción de residuos}: No genera desechos físicos
+    \item \textbf{Eficiencia energética}: Menor consumo de combustible
+    \item \textbf{Contribución a ODS}: Alineado con Objetivos de Desarrollo Sostenible
+\end{itemize}
+
+\subsubsection{Monitoreo Ambiental}
+
+\begin{itemize}
+    \item \textbf{Datos de emisiones}: Sistema puede rastrear y reportar emisiones
+    \item \textbf{Análisis de impacto}: Datos para políticas ambientales
+    \item \textbf{Reportes de sostenibilidad}: Información para empresas y gobierno
+\end{itemize}
+
+\subsection{Impacto en la Industria}
+
+\subsubsection{Transformación Digital del Sector}
+
+\begin{itemize}
+    \item \textbf{Modernización}: Lleva tecnología de punta al transporte público
+    \item \textbf{Estándares}: Establece nuevos estándares para el sector
+    \item \textbf{Innovación}: Fomenta innovación en otras empresas
+    \item \textbf{Competitividad}: Mejora la competitividad del sector transporte
+\end{itemize}
+
+\subsubsection{Datos para Toma de Decisiones}
+
+\begin{itemize}
+    \item \textbf{Big Data}: Genera grandes volúmenes de datos útiles
+    \item \textbf{Análisis de demanda}: Información valiosa para planificación urbana
+    \item \textbf{Políticas públicas}: Datos para políticas de transporte
+    \item \textbf{Investigación}: Información para estudios académicos
+\end{itemize}
+
+% ============================================
+% HERRAMIENTAS DE IA UTILIZADAS
+% ============================================
+\section{Herramientas de Inteligencia Artificial Utilizadas}
+
+Durante el desarrollo del proyecto PIP Transport, se utilizaron diversas herramientas de inteligencia artificial para acelerar el desarrollo, mejorar la documentación y crear materiales de presentación. Esta sección detalla el uso de estas herramientas y su contribución al proyecto.
+
+\subsection{Genspark AI}
+
+\subsubsection{Descripción y Propósito}
+
+Genspark AI es una plataforma de inteligencia artificial diseñada para investigación y generación de contenido. En el contexto de PIP Transport, se utilizó como herramienta fundamental para \textbf{crear la base del proyecto}, proporcionando la estructura inicial, investigación y conceptualización necesarias para el desarrollo.
+
+\subsubsection{Aplicaciones en el Proyecto}
+
+\textbf{Creación de la Base del Proyecto}:
+\begin{itemize}
+    \item Investigación inicial sobre sistemas de transporte público y mejores prácticas internacionales
+    \item Análisis de casos de estudio y tecnologías similares implementadas globalmente
+    \item Conceptualización de la solución y definición de características principales
+    \item Estructuración de la propuesta de valor y modelo de negocio
+    \item Identificación de problemas críticos del sector transporte en Perú
+    \item Análisis de mercado, competencia y oportunidades
+\end{itemize}
+
+\textbf{Documentación y Planificación}:
+\begin{itemize}
+    \item Generación de documentación técnica inicial
+    \item Definición de requisitos funcionales y no funcionales
+    \item Estructuración de la arquitectura conceptual del sistema
+    \item Análisis de viabilidad técnica y económica
+\end{itemize}
+
+\subsubsection{Resultados y Beneficios}
+
+El uso de Genspark AI como herramienta base del proyecto permitió:
+
+\begin{itemize}
+    \item \textbf{Fundación sólida}: Establecimiento de una base conceptual sólida y bien fundamentada
+    \item \textbf{Aceleración de investigación}: Reducción significativa en tiempo de investigación inicial
+    \item \textbf{Ampliación de perspectiva}: Acceso a información global y casos internacionales relevantes
+    \item \textbf{Estructuración del proyecto}: Organización clara de ideas y conceptos desde el inicio
+    \item \textbf{Identificación temprana}: Detección de aspectos críticos y oportunidades desde la fase inicial
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\IfFileExists{imagenes/genspark_uso.png}{%
+    \includegraphics[width=0.8\textwidth]{imagenes/genspark_uso.png}%
+}{%
+    \fbox{\parbox{0.8\textwidth}{\centering\vspace{2cm}Imagen: genspark\_uso.png\\(La imagen se mostrará cuando esté disponible)\vspace{2cm}}}%
+}
+\caption{Ejemplo de uso de Genspark AI para crear la base del proyecto}
+\label{fig:genspark}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\IfFileExists{imagenes/genspark (2).png}{%
+    \includegraphics[width=0.8\textwidth]{imagenes/genspark (2).png}%
+}{%
+    \fbox{\parbox{0.8\textwidth}{\centering\vspace{2cm}Imagen: genspark (2).png\\(La imagen se mostrará cuando esté disponible)\vspace{2cm}}}%
+}
+\caption{Investigación adicional con Genspark AI sobre sistemas de transporte}
+\label{fig:genspark2}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\IfFileExists{imagenes/genspark (3).png}{%
+    \includegraphics[width=0.8\textwidth]{imagenes/genspark (3).png}%
+}{%
+    \fbox{\parbox{0.8\textwidth}{\centering\vspace{2cm}Imagen: genspark (3).png\\(La imagen se mostrará cuando esté disponible)\vspace{2cm}}}%
+}
+\caption{Análisis de mercado y competencia realizado con Genspark AI}
+\label{fig:genspark3}
+\end{figure}
+
+\subsection{Gamma AI}
+
+\subsubsection{Descripción y Propósito}
+
+Gamma AI es una herramienta de presentación asistida por IA que permite crear presentaciones profesionales de manera rápida y eficiente. Para PIP Transport, se utilizó específicamente para crear una \textbf{presentación estilo Elevator Pitch}, diseñada para comunicar de manera concisa y efectiva la propuesta de valor del proyecto en un formato breve y atractivo.
+
+\subsubsection{Aplicaciones en el Proyecto}
+
+\textbf{Presentación Elevator Pitch}:
+\begin{itemize}
+    \item Creación de una presentación concisa y efectiva del proyecto
+    \item Diseño visual atractivo que captura la atención rápidamente
+    \item Estructuración del mensaje clave en formato breve
+    \item Presentación de la propuesta de valor de manera clara y directa
+    \item Material ideal para presentaciones rápidas a inversionistas, stakeholders o empresas
+    \item Formato profesional que comunica la esencia del proyecto en minutos
+\end{itemize}
+
+\textbf{Características de la Presentación}:
+\begin{itemize}
+    \item Diseño visual moderno y profesional
+    \item Contenido estructurado para comunicación efectiva
+    \item Enfoque en los aspectos más importantes del proyecto
+    \item Formato optimizado para presentaciones rápidas y memorables
+\end{itemize}
+
+\subsubsection{Resultados y Beneficios}
+
+El uso de Gamma AI para crear la presentación Elevator Pitch proporcionó:
+
+\begin{itemize}
+    \item \textbf{Eficiencia en diseño}: Creación rápida de una presentación profesional sin necesidad de diseñador
+    \item \textbf{Comunicación efectiva}: Formato optimizado para transmitir el mensaje clave de manera concisa
+    \item \textbf{Calidad profesional}: Diseño visual atractivo que mejora la percepción del proyecto
+    \item \textbf{Versatilidad}: Presentación adaptable para diferentes contextos y audiencias
+    \item \textbf{Impacto inmediato}: Formato que captura la atención y comunica la propuesta de valor rápidamente
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\IfFileExists{imagenes/gamma_presentacion.png}{%
+    \includegraphics[width=0.8\textwidth]{imagenes/gamma_presentacion.png}%
+}{%
+    \fbox{\parbox{0.8\textwidth}{\centering\vspace{2cm}Imagen: gamma\_presentacion.png\\(La imagen se mostrará cuando esté disponible)\vspace{2cm}}}%
+}
+\caption{Ejemplo de presentación estilo Elevator Pitch creada con Gamma AI}
+\label{fig:gamma}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\IfFileExists{imagenes/gamma (2).png}{%
+    \includegraphics[width=0.8\textwidth]{imagenes/gamma (2).png}%
+}{%
+    \fbox{\parbox{0.8\textwidth}{\centering\vspace{2cm}Imagen: gamma (2).png\\(La imagen se mostrará cuando esté disponible)\vspace{2cm}}}%
+}
+\caption{Slide adicional de la presentación Elevator Pitch creada con Gamma AI}
+\label{fig:gamma2}
+\end{figure}
+
+\subsection{HeyGen}
+
+\subsubsection{Descripción y Propósito}
+
+HeyGen es una plataforma de generación de videos con avatares AI que permite crear contenido de video profesional sin necesidad de actores o sets de grabación. En PIP Transport, se utilizó para crear \textbf{contenido publicitario} que muestra el proyecto y explica brevemente cómo se utilizará, proporcionando una introducción visual y atractiva al sistema.
+
+\subsubsection{Aplicaciones en el Proyecto}
+
+\textbf{Contenido Publicitario}:
+\begin{itemize}
+    \item Video promocional que presenta el proyecto PIP Transport
+    \item Explicación breve y visual de cómo se utiliza el sistema
+    \item Demostración de las funcionalidades principales de manera accesible
+    \item Contenido diseñado para captar la atención de potenciales usuarios
+    \item Material publicitario que comunica el valor del sistema de forma clara
+\end{itemize}
+
+\textbf{Características del Video}:
+\begin{itemize}
+    \item Presentación visual del proyecto mediante avatar AI
+    \item Explicación concisa de las funcionalidades principales
+    \item Demostración breve del uso del sistema
+    \item Formato atractivo y profesional para promoción
+    \item Contenido optimizado para redes sociales y marketing digital
+\end{itemize}
+
+\subsubsection{Resultados y Beneficios}
+
+El uso de HeyGen para crear el contenido publicitario permitió:
+
+\begin{itemize}
+    \item \textbf{Reducción de costos}: Ahorro significativo comparado con producción tradicional de video
+    \item \textbf{Rapidez de producción}: Creación del video publicitario en horas en lugar de días
+    \item \textbf{Presentación profesional}: Contenido visual atractivo que mejora la percepción del proyecto
+    \item \textbf{Comunicación efectiva}: Explicación clara y breve de cómo se utiliza el sistema
+    \item \textbf{Alcance digital}: Material optimizado para compartir en redes sociales y plataformas digitales
+    \item \textbf{Accesibilidad}: Formato que permite llegar a una audiencia amplia de manera atractiva
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\IfFileExists{imagenes/heygen_video.png}{%
+    \includegraphics[width=0.8\textwidth]{imagenes/heygen_video.png}%
+}{%
+    \fbox{\parbox{0.8\textwidth}{\centering\vspace{2cm}Imagen: heygen\_video.png\\(La imagen se mostrará cuando esté disponible)\vspace{2cm}}}%
+}
+\caption{Ejemplo de video publicitario creado con HeyGen mostrando el proyecto y su uso}
+\label{fig:heygen}
+\end{figure}
+
+\subsection{Integración de Herramientas IA}
+
+\subsubsection{Flujo de Trabajo}
+
+Las tres herramientas se utilizaron de manera complementaria en diferentes fases del proyecto:
+
+\begin{enumerate}
+    \item \textbf{Fase Inicial - Base del Proyecto}: Genspark AI para crear la base conceptual, investigación y estructuración inicial del proyecto
+    \item \textbf{Fase de Presentación}: Gamma AI para crear la presentación estilo Elevator Pitch que comunica la propuesta de valor
+    \item \textbf{Fase de Promoción}: HeyGen para crear el video publicitario que muestra el proyecto y explica brevemente su uso
+\end{enumerate}
+
+\subsubsection{Impacto en el Proyecto}
+
+El uso estratégico de herramientas de IA proporcionó:
+
+\begin{itemize}
+    \item \textbf{Aceleración del desarrollo}: Reducción significativa en tiempo de tareas no relacionadas con código
+    \item \textbf{Mejora de calidad}: Materiales más profesionales y completos
+    \item \textbf{Reducción de costos}: Menor necesidad de contratar servicios externos
+    \item \textbf{Escalabilidad}: Capacidad de crear grandes volúmenes de contenido rápidamente
+\end{itemize}
+
+\subsubsection{Consideraciones Éticas}
+
+Es importante notar que:
+
+\begin{itemize}
+    \item Todas las herramientas se utilizaron como \textbf{asistentes}, no como reemplazo de trabajo humano
+    \item Todo el contenido generado fue \textbf{revisado y validado} por el equipo
+    \item Se mantuvo \textbf{transparencia} sobre el uso de IA en materiales públicos
+    \item El \textbf{código y lógica del sistema} fueron desarrollados completamente por el equipo
+\end{itemize}
+
+% ============================================
+% CONCLUSIONES
+% ============================================
+\section{Conclusiones}
+
+PIP Transport representa una solución integral e innovadora para los problemas críticos que enfrenta el transporte urbano en Perú. A través de la integración de tecnologías avanzadas, inteligencia artificial, y un enfoque centrado en el usuario, el sistema aborda eficazmente los desafíos de corrupción, ineficiencia y falta de transparencia.
+
+\subsection{Logros Principales}
+
+\begin{itemize}
+    \item Desarrollo de un sistema tecnológico robusto y escalable
+    \item Integración exitosa de múltiples tecnologías (QR, NFC, GPS, IA)
+    \item Diseño de experiencia de usuario superior
+    \item Implementación de medidas de seguridad de nivel empresarial
+    \item Creación de un modelo de negocio sostenible
+\end{itemize}
+
+\subsection{Próximos Pasos}
+
+\begin{enumerate}
+    \item \textbf{Piloto}: Implementación en rutas seleccionadas
+    \item \textbf{Validación}: Pruebas con usuarios reales
+    \item \textbf{Ajustes}: Refinamiento basado en feedback
+    \item \textbf{Escalamiento}: Expansión gradual
+    \item \textbf{Optimización continua}: Mejora continua del sistema
+\end{enumerate}
+
+\subsection{Visión a Futuro}
+
+PIP Transport tiene el potencial de convertirse en el estándar para el transporte urbano en Perú y, eventualmente, expandirse a otros países de la región. La combinación de tecnología avanzada, modelo de negocio sólido, y enfoque en la sostenibilidad posiciona al proyecto para un crecimiento significativo y un impacto positivo duradero.
+
+% ============================================
+% REFERENCIAS
+% ============================================
+\section{Referencias}
+
+\begin{itemize}
+    \item Ministerio de Transportes y Comunicaciones del Perú. (2024). Estadísticas del Transporte Urbano.
+    \item Superintendencia de Banca, Seguros y AFP. (2024). Reporte de Pagos Digitales en Perú.
+    \item Instituto Nacional de Estadística e Informática. (2024). Encuesta Nacional de Hogares.
+    \item Google. (2024). Android Developer Documentation.
+    \item Firebase. (2024). Firebase Documentation.
+    \item Material Design. (2024). Material Design 3 Guidelines.
+\end{itemize}
+
+% ============================================
+% APÉNDICES
+% ============================================
+\appendix
+
+\section{Arquitectura Técnica Detallada}
+
+\subsection{Stack Tecnológico}
+
+\begin{itemize}
+    \item \textbf{Lenguaje}: Kotlin 2.0.0
+    \item \textbf{UI Framework}: Jetpack Compose
+    \item \textbf{Arquitectura}: Clean Architecture + MVVM
+    \item \textbf{Inyección de Dependencias}: Hilt
+    \item \textbf{Backend}: Firebase (Auth, Firestore, Cloud Messaging)
+    \item \textbf{Mapas}: Google Maps SDK
+    \item \textbf{Base de Datos Local}: Room (planeado)
+    \item \textbf{Red}: Ktor Client (planeado)
+\end{itemize}
+
+\subsection{Módulos del Sistema}
+
+\begin{itemize}
+    \item \texttt{app-pasajero}: Aplicación principal Android
+    \item \texttt{core-domain}: Modelos de dominio y lógica de negocio
+    \item \texttt{core-data}: Implementación de repositorios
+    \item \texttt{core-ui}: Componentes UI compartidos
+    \item \texttt{core-network}: Cliente de red
+    \item \texttt{core-security}: Encriptación y firmas digitales
+    \item \texttt{feature-gps}: Módulo de GPS inteligente
+    \item \texttt{feature-ia}: Motor de inteligencia artificial
+    \item \texttt{feature-pagos}: Integración de pagos
+    \item \texttt{feature-auditoria}: Sistema de auditoría
+\end{itemize}
+
+\section{Diagramas de Flujo}
+
+% Aquí se pueden agregar diagramas adicionales si es necesario
+
+\end{document}
+
